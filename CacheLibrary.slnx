@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CacheLibrary.Core/CacheLibrary.Core.csproj" />
+  <Project Path="CacheLibrary.Demo/CacheLibrary.Demo.csproj" />
+  <Project Path="CacheLibrary.Tests/CacheLibrary.Tests.csproj" />
+</Solution>
