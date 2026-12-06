@@ -47,6 +47,29 @@ public class LruCacheTests
     //TODO
     //Remaining TrySetValue test
     //Existing key → value updates, moves to head
+    [Fact]
+    public void TrySetValue_UpdateValueOfExistingKey_ReturnsTrue()
+    {
+        //arrange
+        var cache = new LruCache<string, int>(2);
+        cache.TrySetValue("one", 1);
+        cache.TrySetValue("two", 2);
+
+        //act
+        int initValue, newValue;
+        cache.TryGetValue("one", out initValue);
+        cache.TrySetValue("one", 11);
+        
+        bool keyOneStillPresent, keyTwoStillPresent;
+        keyOneStillPresent = cache.TryGetValue("one", out newValue);
+        keyTwoStillPresent = cache.TryGetValue("two", out int value);
+
+        //assert
+        Assert.True(keyOneStillPresent);
+        Assert.True(keyTwoStillPresent);
+        Assert.NotEqual(newValue, initValue);
+
+    }
     
     //New key, cache at capacity → evicts LRU (tail), new key becomes head
     [Fact]
