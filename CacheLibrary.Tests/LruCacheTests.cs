@@ -171,6 +171,41 @@ public class LruCacheTests
 
     }
     //Remove existing key (middle of list) → true, list stays valid
+    [Fact]
+    public void TryRemoveValue_RemoveExistingKeyFromTheMiddleOfTheList_ReturnsTrue()
+    {
+        //arrange
+        var cache = new LruCache<string, int>(5);
+
+        cache.TrySetValue("one", 1);
+        cache.TrySetValue("two", 2);
+        cache.TrySetValue("three", 3);
+        cache.TrySetValue("four", 4);
+        cache.TrySetValue("five", 5);
+
+        //act
+        // remove "four"
+        bool removeMiddleKey = cache.TryRemoveValue("four");
+
+        bool stillPresentOne, stillPresentTwo, stillPresentThree, stillPresentFour, stillPresentFive;
+        int value;
+
+        stillPresentOne = cache.TryGetValue("one", out value);
+        stillPresentTwo = cache.TryGetValue("two", out value);
+        stillPresentThree = cache.TryGetValue("three", out value);
+        stillPresentFour = cache.TryGetValue("four", out value);
+        stillPresentFive = cache.TryGetValue("five", out value);
+
+        //assert
+        Assert.True(removeMiddleKey);
+        Assert.True(stillPresentOne);
+        Assert.True(stillPresentTwo);
+        Assert.True(stillPresentThree);
+        Assert.False(stillPresentFour);
+        Assert.True(stillPresentFive);
+
+    }
+    
     //Remove head → _head updates correctly
     [Fact]
     public void TryRemoveValue_RemovingTheHeadValue_ReturnsTrue()
