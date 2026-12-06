@@ -49,6 +49,31 @@ public class LruCacheTests
     //Existing key → value updates, moves to head
     
     //New key, cache at capacity → evicts LRU (tail), new key becomes head
+    [Fact]
+    public void TrySet_NewKey_InCacheAtCapacity_EvictsLRUKey_SetsNewKeyToHead_ReturnsTrue()
+    {
+        //arrange
+        var cache = new LruCache<string, int>(3);
+        cache.TrySetValue("one", 1);
+        cache.TrySetValue("two", 2);
+        cache.TrySetValue("three", 3);
+
+        int value;
+        cache.TryGetValue("one", out value);
+        cache.TryGetValue("two", out value);
+        cache.TryGetValue("three", out value);
+        // 3,2,1 LRU is 1
+
+        //act
+        bool setNewKey = cache.TrySetValue("four", 4);
+        bool prevLRU = cache.TryGetValue("one", out value);
+        // 4,3,2
+        
+        
+        //assert
+        Assert.True(setNewKey);
+        Assert.False(prevLRU);
+    }
     
     //Single-item cache (capacity 1), insert second key → evicts the only item cleanly (your head==tail edge case)
     [Fact]
