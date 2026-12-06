@@ -19,13 +19,31 @@ public class LruCacheTests
         Assert.False(found);
         Assert.Equal(0, value);
     }
-    /*
-       TODO
-       Remaining tests for TryGetValue
-       Hit on existing key → true, correct value
-       Hit moves node to head (reorder correctness)
-       Hit on a key that's already head → no crash, still returns correct value
-     */
+    
+    
+    //Hit on existing key → true, correct value
+    [Fact]
+    public void TryGetValue_HitOnExistingKey_ReturnTrue()
+    {
+        //arrange
+        var cache = new LruCache<string, int>(3);
+        cache.TrySetValue("one", 1);
+        cache.TrySetValue("two", 2);
+        cache.TrySetValue("three", 3);
+
+        //act
+        bool foundKey = cache.TryGetValue("one", out int value);
+
+        //assert
+        Assert.True(foundKey);
+        Assert.Equal(1, value);
+
+    }
+    
+    //Hit moves node to head (reorder correctness)
+    
+    //Hit on a key that's already head → no crash, still returns correct value
+    
     
     //TrySetValue Tests
     [Fact]
@@ -44,8 +62,6 @@ public class LruCacheTests
     }
     
     
-    //TODO
-    //Remaining TrySetValue test
     //Existing key → value updates, moves to head
     [Fact]
     public void TrySetValue_UpdateValueOfExistingKey_ReturnsTrue()
