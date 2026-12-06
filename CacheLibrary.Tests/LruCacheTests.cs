@@ -155,6 +155,21 @@ public class LruCacheTests
     //TODO
     //Remaining TryRemoveValue tests
     //Remove missing key → false
+    [Fact]
+    public void TryRemoveValue_RemoveMissingKey_returnsFalse()
+    {
+        //arrange
+        var cache = new LruCache<string, int>(2);
+        cache.TrySetValue("one", 1);
+        cache.TrySetValue("two", 2);
+
+        //act
+        bool removeMissingKey = cache.TryRemoveValue("three");
+
+        //assert
+        Assert.False(removeMissingKey);
+
+    }
     //Remove existing key (middle of list) → true, list stays valid
     //Remove head → _head updates correctly
     [Fact]
