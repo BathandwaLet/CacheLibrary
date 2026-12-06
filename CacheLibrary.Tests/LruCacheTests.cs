@@ -43,7 +43,23 @@ public class LruCacheTests
     //Hit moves node to head (reorder correctness)
     
     //Hit on a key that's already head → no crash, still returns correct value
-    
+    [Fact]
+    public void TryGetValue_HitOnExistingKey_ReturnsTrue()
+    {
+        //arrange
+        var cache = new LruCache<string, int>(3);
+        cache.TrySetValue("one", 1);
+        cache.TrySetValue("two", 2);
+        cache.TrySetValue("three", 3);
+        // (head)3 --> 2 --> 1
+        
+        //act
+        bool foundKey = cache.TryGetValue("three", out int value);
+
+        //assert
+        Assert.True(foundKey);
+        Assert.Equal(3, value);
+    }
     
     //TrySetValue Tests
     [Fact]
