@@ -173,8 +173,32 @@ public class LfuCacheTests
        }
        
        // Tie-break: two keys with equal count, cache at capacity, insert new key → the least-recently-used of the tied
-       
        // pair gets evicted (proves LRU-within-bucket tie-break works)
+       [Fact]
+       public void TrySetValue_InsertingANewKeyInATiedCacheEvictsTheLruFromTheCache_ReturnsTrue()
+       {
+              //arrange
+              var cache = new LfuCache<string, int>(2);
+              cache.TrySetValue("key_1", 1);
+              cache.TrySetValue("key_2", 2);
+
+              cache.TryGetValue("key_1", out int value1);
+              cache.TryGetValue("key_1", out value1);
+              cache.TryGetValue("key_1", out value1);
+              
+              cache.TryGetValue("key_2", out int value2);
+              cache.TryGetValue("key_2", out value2);
+              cache.TryGetValue("key_2", out value2);
+              
+              //act
+              bool isInserted = cache.TrySetValue("key_3", 3);
+              bool isRemoved = cache.TryGetValue("key_1", out value1);
+
+              //assert
+              Assert.False(isRemoved);
+              Assert.True(isInserted);
+
+       }
        
        // _minFrequency correctly resets to 1 after inserting a new key into a cache where all existing items have higher counts
        
