@@ -95,9 +95,33 @@ public class LfuCacheTests
        //TrySetValue
        
        // New key, cache under capacity → retrievable afterward, starts at frequency 1
+       [Fact]
+       public void TrySetValue_InsertANewKeyInCacheUnderCapacity_AndIsRetrievable_ReturnsTrue()
+       {
+              //arrange
+              var cache = new LfuCache<string, int>(2);
+              cache.TrySetValue("key_1", 1);
+
+              //act
+              bool insertedNewKey, isRetrievable;
+
+              insertedNewKey = cache.TrySetValue("key_2", 2);
+              isRetrievable = cache.TryGetValue("key_2", out int value2);
+
+              //assert
+              Assert.True(insertedNewKey);
+              Assert.True(isRetrievable);
+              Assert.Equal(2, value2);
+
+       }
        // Existing key → value updates, count increments
+       
        // New key, cache at capacity → evicts the correct LFU node (lowest count)
-       // Tie-break: two keys with equal count, cache at capacity, insert new key → the least-recently-used of the tied pair gets evicted (proves your LRU-within-bucket tie-break works)
+       
+       // Tie-break: two keys with equal count, cache at capacity, insert new key → the least-recently-used of the tied
+       
+       // pair gets evicted (proves LRU-within-bucket tie-break works)
+       
        // _minFrequency correctly resets to 1 after inserting a new key into a cache where all existing items have higher counts
        
        //TryRemoveValue
