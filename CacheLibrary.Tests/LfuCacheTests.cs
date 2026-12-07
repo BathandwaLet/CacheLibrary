@@ -114,7 +114,23 @@ public class LfuCacheTests
               Assert.Equal(2, value2);
 
        }
-       // Existing key → value updates, count increments
+       
+       // Existing key → value updates
+       [Fact]
+       public void TrySetValue_UpdateAnExistingKey_ReturnsTrue()
+       {
+              //arrange
+              var cache = new LfuCache<string, int>(3);
+              cache.TrySetValue("key_1", 0);
+              
+              //act
+              bool isUpdated = cache.TrySetValue("key_1", 1);
+              cache.TryGetValue("key_1", out int value);
+              
+              //assert
+              Assert.True(isUpdated);
+              Assert.Equal(1, value);
+       }
        
        // New key, cache at capacity → evicts the correct LFU node (lowest count)
        
