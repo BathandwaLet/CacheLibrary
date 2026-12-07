@@ -133,6 +133,44 @@ public class LfuCacheTests
        }
        
        // New key, cache at capacity → evicts the correct LFU node (lowest count)
+       [Fact]
+       public void TrySetValue_InsertANewKeyInCacheAtCapacityEvictsTheCorrectLfuNode_ReturnsTrue()
+       {
+              //arrange
+              var cache = new LfuCache<string, int>(4);
+              cache.TrySetValue("key_1", 1);
+              cache.TrySetValue("key_2", 2);
+              cache.TrySetValue("key_3", 3);
+              cache.TrySetValue("key_4", 4);
+
+              cache.TryGetValue("key_1", out int value1);
+              
+              cache.TryGetValue("key_2", out int value2);
+              cache.TryGetValue("key_2", out value2);
+              
+              cache.TryGetValue("key_3", out int value3);
+              cache.TryGetValue("key_3", out value3);
+              cache.TryGetValue("key_3", out value3);
+              
+              cache.TryGetValue("key_4", out int value4);
+              cache.TryGetValue("key_4", out value4);
+              cache.TryGetValue("key_4", out value4);
+              cache.TryGetValue("key_4", out value4);
+              cache.TryGetValue("key_4", out value4);
+              
+              // #1| key 1| #2 | key 2 | #3 | key 3 | #4 | key 4 | key should be evicted
+              
+              //act
+              bool isInserted = cache.TrySetValue("key_5", 5);
+              bool isEvictedFromCache = cache.TryGetValue("key_1", out value1);
+              bool isInCache = cache.TryGetValue("key_5", out int value5);
+
+              //assert
+              Assert.True(isInserted);
+              Assert.True(isInCache);
+              Assert.False(isEvictedFromCache);
+              
+       }
        
        // Tie-break: two keys with equal count, cache at capacity, insert new key → the least-recently-used of the tied
        
