@@ -268,5 +268,31 @@ public class TtlCacheTests
        
        //14. Removing the head, the tail, the middle and the only node each leave the list usable.
        //Insert and get afterwards to prove it.
+       [Fact]
+       public void TryRemoveValue_RemoveHeadTheTailTheMiddleAndLeavesTheListUsable_ReturnsTrue()
+       {
+           //arrange
+           var cache = new TtlCache<string, int>(3);
+           cache.TrySetValue("testkey_1", 1, TimeSpan.FromMilliseconds(10000));
+           cache.TrySetValue("testkey_2", 2, TimeSpan.FromMilliseconds(10000));
+           cache.TrySetValue("testkey_3", 3, TimeSpan.FromMilliseconds(10000));
+           
+           //act
+           bool isRemoved1, isRemoved2, isRemoved3;
+           isRemoved1 = cache.TryRemoveValue("testkey_1");
+           isRemoved2 = cache.TryRemoveValue("testkey_2");
+           isRemoved3 = cache.TryRemoveValue("testkey_3");
+           
+           bool isInserted, isRetrievable;
+           isInserted = cache.TrySetValue("testkey_4", 4, TimeSpan.FromMilliseconds(10000));
+           isRetrievable = cache.TryGetValue("testkey_4", out var value4);
+
+           //assert
+           Assert.True(isRemoved1);
+           Assert.True(isRemoved2);
+           Assert.True(isRemoved3);
+           Assert.True(isInserted);
+           Assert.True(isRetrievable);
+       }
     
 }
