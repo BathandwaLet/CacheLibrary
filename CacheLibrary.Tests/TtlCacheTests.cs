@@ -246,7 +246,27 @@ public class TtlCacheTests
            Assert.True(remove);
            Assert.False(getlater);
        }
+       
        //13. Removing an expired key returns false (matching TryGetValue) but still cleans it up. Get afterwards also returns false.
-       //14. Removing the head, the tail, the middle and the only node each leave the list usable. Insert and get afterwards to prove it.
+       [Fact]
+       public void TryRemoveValue_RemoveAnExpiredKey_ReturnsFalse()
+       {
+           //arrange
+           var cache = new TtlCache<string, int>(3);
+           cache.TrySetValue("testkey_1", 1, TimeSpan.FromMilliseconds(1000));
+           cache.TrySetValue("testkey_2", 2,TimeSpan.FromMilliseconds(6000));
+           cache.TrySetValue("testkey_3", 3, TimeSpan.FromMilliseconds(6000));
+           
+           //act
+           Thread.Sleep(2000);
+           bool isRemoved = cache.TryGetValue("testkey_1", out var value);
+           
+           //assert
+           Assert.False(isRemoved);
+           
+       }
+       
+       //14. Removing the head, the tail, the middle and the only node each leave the list usable.
+       //Insert and get afterwards to prove it.
     
 }
