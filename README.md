@@ -56,13 +56,15 @@ Screenshots of the demo running using the LFU algorithm, setting and removing no
 - Coverage table
   |CACHE|TryGetValue|TrySetValue|TryRemoveValue|
   |-----|-----|-----|-----|
-  |LRU||||
-  |LFU||||
-  |TTL|Miss on an empty cache, Hit on cache, Miss on an expired node, Cache hit that updates to node position to the head, Insert a new node in the cache after evicting an expired node|Set a new key for a cache under capacity, Update an existing key and updates the duration, Updating an expired key gets treated as a new key and ensure not ghost nodes are left behind, ||
+  |LRU|Retrieve a non-existent key from empty cache, Hit on cache and correct value returned,  |Set a new node in under cacpacity cache, Update an existing key, Insert a new key in an at capacity cache, Insert an item in single item cache |Removing a non-existent key, Removing an existent key, Removing node at head, Removing value at tail|
+  |LFU|Retrieve a key(non existent) from an empty cache, Hit on cache and correct value is retrieved, Hit increments the frequency correctly and moves to the correct frequency bucket, Hit on the sole node in cache bucket empties and removed correctly|Set a new key in a cache under capacity, Updating an existing key, Insert a new key in a cache at capacity, Insert a new key in a cache capacity with nodes with the same frequency (Testing LRU tiebreak fallback)|Removing a non-existent key, Removing a node from cache and other nodes remain intact |
+  |TTL|Miss on an empty cache, Hit on cache, Miss on an expired node, Cache hit that updates to node position to the head, Insert a new node in the cache after evicting an expired node|Set a new key for a cache under capacity, Update an existing key and updates the duration, Updating an expired key gets treated as a new key and ensure not ghost nodes are left behind, |Removing a non-existent key, Removing a valid key, Removing an expired key, Removing the nodes at the head, middle and tail and ensure cache is still usable, |
 - Trickiest cases to test
-  1) The expired-node replacement in the TTL (TrySetValue_UpdateExistingExpiredKey_Without_LeavingAGhostNode_ReturnsTrue) in particular checking that no ghost node is left in cache. I had to hand trace and figure out what assertions held true or false in this case.
+  1) The expired-node replacement in the TTL (TrySetValue_UpdateExistingExpiredKey_Without_LeavingAGhostNode_ReturnsTrue) in particular, checking that no ghost node is left in cache. I had to hand trace and figure out what assertions held true or false in this case.
 - Known Gaps
-  1) No test for setting invalid values (anything less than 1) for the cacheCapacity to ensure the program sets it to a default value of 1.  
+  1) No test for setting invalid values (anything less than 1) for the cacheCapacity to ensure the program sets it to a default value of 1.
+  2) No test for checking that _minFrequency is correctly reset to the minimum after removing nodes from an LFU cache.
+  3) No test for checking reordering (Nodes being moved to head/tail)
 
 
 ## KNOWN LIMITATIONS
